@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หน้าหลัก</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Auth -->
+  <script src="auth.js"></script>
+  <script>
+    checkAuth();
+  </script>
+</head>
+<body>
+
+<!-- ===== FLOAT MENU BUTTON (ตอน sidebar ถูกยุบ) ===== -->
+<button class="float-menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- ===== SIDEBAR MENU ===== -->
+<div id="menu"></div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+  <iframe
+    id="contentFrame"
+    src="https://docs.google.com/spreadsheets/d/1Xg7yDQF0PMu3AEX0HdT_feKrDKLjWCGiFrtdYne85r">
+  </iframe>
+</main>
+
+<!-- ===== APP SCRIPT ===== -->
+<script src="app.js"></script>
+
+<script>
+/* ===== Toggle Sidebar ===== */
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-collapsed');
+}
+</script>
+
+</body>
+</html>

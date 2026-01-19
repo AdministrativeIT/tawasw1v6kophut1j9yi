@@ -1,0 +1,37 @@
+<!-- menu.html -->
+<header>
+  <div class="logo">📁 ระบบข้อมูล</div>
+
+  <nav>
+    <!-- ปุ่มยุบเมนู (เมื่อเมนูยังแสดงอยู่) -->
+    <button
+      class="toggle-btn"
+      onclick="toggleSidebar()"
+      title="ยุบเมนู"
+      style="
+        border:none;
+        background:transparent;
+        font-size:20px;
+        cursor:pointer;
+        padding:6px 10px;
+        border-radius:8px;
+      "
+    >
+      ☰
+    </button>
+
+    <a href="index.html">หน้าหลัก</a>
+
+    <div class="nav-group">
+      <span class="nav-parent">จัดการข้อมูล ▾</span>
+      <div class="nav-sub">
+        <a href="01response.html">กลุ่มที่ 1</a>
+        <a href="02response.html">กลุ่มที่ 2</a>
+        <a href="03response.html">กลุ่มที่ 3</a>
+        <a href="08response.html">กลุ่มที่ 8</a>
+      </div>
+    </div>
+
+    <a href="#" onclick="logout()">ออกจากระบบ</a>
+  </nav>
+</header>

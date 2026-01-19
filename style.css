@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Sarabun', sans-serif;
+}
+
+body {
+  background: #f5f6f7;
+  color: #1f2937;
+  transition: padding-left .35s ease;
+}
+
+/* ========== SIDEBAR ========== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 16px;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  transition: transform .35s ease;
+}
+
+/* ===== collapsed ===== */
+body.sidebar-collapsed header {
+  transform: translateX(-100%);
+}
+
+/* ========== LOGO ========== */
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+/* ========== NAV ========== */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+nav a,
+.nav-parent {
+  font-size: 14px;
+  color: #374151;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+nav a:hover,
+.nav-parent:hover {
+  background: #f3f4f6;
+}
+
+nav a.active {
+  background: #e5e7eb;
+  font-weight: 600;
+}
+
+/* ========== DROPDOWN ========== */
+.nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-sub {
+  display: none;
+  flex-direction: column;
+  margin-left: 10px;
+  border-left: 2px solid #e5e7eb;
+  padding-left: 10px;
+}
+
+.nav-sub a {
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.nav-group:hover .nav-sub {
+  display: flex;
+}
+
+/* ========== MAIN CONTENT ========== */
+main {
+  margin-left: 260px;
+  padding: 16px;
+  transition: margin-left .35s ease;
+}
+
+body.sidebar-collapsed main {
+  margin-left: 0;
+}
+
+/* ========== IFRAME ========== */
+iframe {
+  width: 100%;
+  height: calc(100vh - 32px);
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+}
+
+/* ========== TOGGLE BUTTON (inside menu) ========== */
+.toggle-btn {
+  align-self: flex-end;
+  font-size: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.toggle-btn:hover {
+  background: #f3f4f6;
+}
+
+/* ========== FLOAT BUTTON (menu collapsed) ========== */
+.float-menu-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: #111827;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+body.sidebar-collapsed .float-menu-btn {
+  display: flex;
+}
+
+.float-menu-btn:hover {
+  transform: scale(1.08);
+}
+
+/* ========== LOGIN PAGE (ไม่กระทบหน้าอื่น) ========== */
+body.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding-left: 0 !important;
+}
+
+.login-box {
+  background: #ffffff;
+  padding: 32px;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.12);
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #1d4ed8;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 900px) {
+  header {
+    width: 220px;
+  }
+
+  main {
+    margin-left: 0;
+  }
+
+  body:not(.sidebar-collapsed) main {
+    margin-left: 220px;
+  }
+}
