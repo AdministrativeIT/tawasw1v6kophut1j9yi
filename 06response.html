@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จัดการข้อมูล – กลุ่มที่ 3</title>
+
+  <!-- ===== CSS หลัก ===== -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ===== SweetAlert ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- ===== Auth ===== -->
+  <script src="auth.js"></script>
+  <script>
+    checkAuth();
+  </script>
+
+  <!-- ===== TAB STYLE (เฉพาะหน้านี้) ===== -->
+  <style>
+    .tab-bar {
+      display: flex;
+      justify-content: center;      /* กึ่งกลางแนวนอน */
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      background: #f3f4f6;
+    }
+
+    .tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ปุ่มลอย (ตอน sidebar ถูกยุบ) ===== -->
+<button class="float-menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- ===== SIDEBAR MENU ===== -->
+<div id="menu"></div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+
+  <!-- ===== TAB BAR ===== -->
+  <div class="tab-bar">
+    <button
+      class="tab active"
+      onclick="switchTab(this, 'URL')">
+      ภาพรวม
+    </button>
+
+    <button
+      class="tab"
+      onclick="switchTab(this, 'URL')">
+      จัดการข้อมูล GoolgeForms
+    </button>
+
+    <button
+      class="tab"
+      onclick="switchTab(this, 'URL')">
+      ข้อมูลที่กรอกทั้งหมด
+    </button>
+  </div>
+
+  <!-- ===== IFRAME ===== -->
+  <iframe
+    id="contentFrame"
+    src="MAINURL">
+  </iframe>
+
+</main>
+
+<!-- ===== APP SCRIPT ===== -->
+<script src="app.js"></script>
+
+<script>
+/* ===== ยุบ / ขยาย Sidebar ===== */
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-collapsed');
+}
+
+/* ===== สลับแท็บ ===== */
+function switchTab(el, url) {
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  el.classList.add('active');
+  document.getElementById('contentFrame').src = url;
+}
+</script>
+
+</body>
+</html>
